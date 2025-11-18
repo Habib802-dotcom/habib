@@ -1,0 +1,200 @@
+<!--
+Simple Static Blog Template
+Filename: index.html
+
+How to use:
+1. Drop this file (and the /assets folder if you add images) into your GitHub repository (yourusername.github.io).
+2. For each new post, create a copy of this file and replace the <main id="post"> content with the post HTML (see the SAMPLE POST block below). Save as post-slug.html and link it from the homepage <article> list.
+3. Customize styles, logo, and meta tags. This template is intentionally single-file to make it easy for beginners.
+
+Features:
+- Responsive layout
+- Lightweight (no frameworks)
+- Accessible HTML structure
+- Theme toggle (light/dark)
+- Simple SEO + Open Graph tags
+- Example homepage with post list and sample post structure
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Blog — Your short tagline</title>
+  <meta name="description" content="Short description of your blog — what readers will find here.">
+  <meta name="author" content="Your Name">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="My Blog — Your short tagline">
+  <meta property="og:description" content="Short description of your blog">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourusername.github.io/">
+  <meta property="og:image" content="/assets/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.png" sizes="32x32">
+
+  <style>
+    :root{
+      --bg:#ffffff; --text:#0b1220; --muted:#556; --accent:#0b79ff; --card:#f8fafc;
+    }
+    [data-theme="dark"]{ --bg:#0b1220; --text:#e6eef8; --muted:#98a5b1; --accent:#60a5fa; --card:#0f1724 }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased}
+    .container{max-width:980px;margin:32px auto;padding:0 20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .logo{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#5eead4);border-radius:10px;display:inline-grid;place-items:center;color:white;font-weight:700}
+
+    nav a{margin-left:12px;text-decoration:none;color:var(--muted);font-weight:600}
+    .hero{display:flex;flex-direction:column;gap:8px;margin:28px 0}
+    .hero h1{margin:0;font-size:clamp(1.6rem,3vw,2.4rem)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+
+    article.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    .meta{font-size:.9rem;color:var(--muted)}
+    .excerpt{margin-top:10px;color:var(--text)}
+
+    footer{margin:48px 0;padding:18px 0;border-top:1px solid rgba(0,0,0,0.06);color:var(--muted)}
+
+    /* post view */
+    main.post-view{margin-top:22px}
+    article.post{max-width:760px;margin:0 auto;padding:28px;background:var(--card);border-radius:14px}
+    article.post h2{margin-top:0}
+    .post img{max-width:100%;border-radius:10px}
+    .toc{margin:18px 0;padding:12px;background:rgba(0,0,0,0.03);border-radius:8px}
+
+    .theme-toggle{background:none;border:1px solid rgba(0,0,0,0.06);padding:8px 10px;border-radius:8px;cursor:pointer}
+
+    @media (max-width:520px){ .container{margin:18px auto;padding:0 14px} header{flex-direction:column;align-items:flex-start} nav{margin-top:6px} }
+  </style>
+</head>
+<body>
+  <div class="container" id="site">
+    <header>
+      <a class="brand" href="/">
+        <div class="logo">B</div>
+        <div>
+          <div style="font-weight:700">My Blog</div>
+          <div style="font-size:.85rem;color:var(--muted)">short tagline or niche</div>
+        </div>
+      </a>
+
+      <div>
+        <nav aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#archive">Archive</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">Toggle</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Welcome — thoughts, tutorials, and case studies</h1>
+      <p style="margin:0;color:var(--muted)">New posts every week. This homepage lists your most recent posts — click a post to read it in full.</p>
+    </section>
+
+    <!-- HOMEPAGE: list of posts -->
+    <section id="home">
+      <div class="grid">
+        <!-- Example post card (copy this block to add more posts) -->
+        <article class="card">
+          <h3 style="margin:0"><a href="post-hello-world.html" style="text-decoration:none;color:inherit">Hello World — My first post</a></h3>
+          <div class="meta">Nov 18, 2025 • 4 min read</div>
+          <p class="excerpt">A short excerpt describing the post — keep it to one or two lines so people can scan quickly.</p>
+          <p style="margin-top:12px"><a href="post-hello-world.html">Read →</a></p>
+        </article>
+
+        <article class="card">
+          <h3 style="margin:0"><a href="post-writing-better.html" style="text-decoration:none;color:inherit">Writing Better Blog Posts</a></h3>
+          <div class="meta">Oct 31, 2025 • 6 min read</div>
+          <p class="excerpt">Practical tips for writing clearly and getting readers to finish your posts.</p>
+          <p style="margin-top:12px"><a href="post-writing-better.html">Read →</a></p>
+        </article>
+
+        <!-- Add more cards as needed -->
+      </div>
+
+      <div style="margin-top:18px;display:flex;justify-content:center">
+        <a href="#archive" style="padding:10px 14px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);text-decoration:none">View archive</a>
+      </div>
+    </section>
+
+    <!-- SAMPLE POST (Create separate file post-hello-world.html for a real post) -->
+    <!-- Copy everything from <main id="sample-post"> to </main> into a new file named post-slug.html and update the metadata at the top. -->
+
+    <main id="sample-post" class="post-view" aria-labelledby="post-title" hidden>
+      <article class="post" role="article">
+        <header>
+          <div class="meta">Nov 18, 2025 • 4 min read</div>
+          <h2 id="post-title">Hello World — My first post</h2>
+          <p style="color:var(--muted);margin-top:6px">A quick lead paragraph that summarizes the post and invites reading.</p>
+        </header>
+
+        <img src="/assets/post-sample.jpg" alt="A descriptive alt for accessibility" style="margin:14px 0">
+
+        <section>
+          <h3>Start</h3>
+          <p>This is the body of your post. Use semantic tags (h3, p, ul, ol, figure) so the page is accessible and well-structured for readers and search engines.</p>
+
+          <h3>Subsection</h3>
+          <p>Write clear paragraphs. Keep sentences short. Use examples and code blocks where useful.</p>
+
+          <h3>Summary</h3>
+          <p>Close with a short conclusion and a call-to-action (subscribe, read another post, comment).</p>
+        </section>
+
+        <footer style="margin-top:18px;color:var(--muted)">
+          <p>Tags: <a href="#">Writing</a>, <a href="#">Beginners</a></p>
+        </footer>
+      </article>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>&copy; 2025 Your Name — Built with HTML &amp; GitHub Pages</div>
+        <div style="color:var(--muted)">Want this as Jekyll-compatible? Ask me and I’ll convert it to Markdown templates.</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Theme toggle (saves preference to localStorage)
+    (function(){
+      const root = document.documentElement;
+      const site = document.getElementById('site');
+      const btn = document.getElementById('themeToggle');
+      const key = 'theme-preference';
+      const saved = localStorage.getItem(key);
+      if(saved === 'dark') document.documentElement.setAttribute('data-theme','dark');
+
+      btn.addEventListener('click',()=>{
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? '': 'dark');
+        localStorage.setItem(key, isDark ? 'light' : 'dark');
+      });
+
+      // Simple client-side navigation for the single-file preview: show post view when hash matches
+      function navigate(){
+        const sample = document.getElementById('sample-post');
+        if(location.pathname.endsWith('index.html') || location.pathname.endsWith('/') || location.hash === ''){
+          sample.hidden = true;
+          document.getElementById('home').hidden = false;
+        } else if(location.pathname.endsWith('post-hello-world.html') || location.hash === '#post'){
+          // if you're using separate files on GH Pages, this client-side toggle won't be used
+          sample.hidden = false; document.getElementById('home').hidden = true;
+        }
+      }
+      window.addEventListener('hashchange', navigate);
+      window.addEventListener('popstate', navigate);
+      window.addEventListener('load', navigate);
+    })();
+  </script>
+</body>
+</html>
